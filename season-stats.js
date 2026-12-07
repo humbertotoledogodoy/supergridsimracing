@@ -28,7 +28,8 @@
       '4Fun_ST/20261102_hungaroring_race.html',
       '4Fun_ST/20261109_suzuka_race.html',
       '4Fun_ST/20261116_monza_race.html',
-      '4Fun_ST/20261123_imola_race.html'
+      '4Fun_ST/20261123_imola_race.html',
+      '4Fun_ST/20261130_brands_race.html'
 
   ];
 
