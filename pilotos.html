@@ -264,6 +264,8 @@
     const normalizedName = sourceName(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     return normalizedName === 'humberto godoy' || normalizedName === 'humberto godoy supergrid' ? 'humberto godoy' : normalizedName;
   };
+const displayPilotName = pilot => keyName(pilot.name) === 'humberto godoy' && teamKey(pilot.team) === 'supergrid' ? 'Humberto Godoy - SUPERGRIDBRASIL ADM' : pilot.name;
+  const teamKey = team => String(team).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const lapsInRow = row => Number([...row.children].filter(child => child.tagName === 'SPAN')[1]?.textContent.trim()) || 0;
   const uniqueSeasonRows = (rows, selector) => {
     const pilots = new Map();
@@ -307,11 +309,11 @@
         pilot.results.push({file, position, isRace});
       });
     });
-    const humberto = season === 1 && pilots.get('humberto godoy');
+    const humberto = pilots.get('humberto godoy');
     if (humberto) {
-      humberto.name = 'Humberto Godoy';
+      humberto.name = 'Humberto Godoy - SUPERGRIDBRASIL ADM';
       humberto.team = 'SUPERGRID';
-      humberto.starts = races.length;
+      if (season === 1) humberto.starts = races.length;
     }
     return {pilots: [...pilots.values()], races};
   }
@@ -319,9 +321,9 @@
   function renderPilotRanking(pilots, rankingId, profilesId) {
     const ranked = pilots.sort((a, b) => b.wins - a.wins || b.podiums - a.podiums || a.best - b.best || b.starts - a.starts || a.name.localeCompare(b.name));
     const columns = '50px minmax(220px,1fr) 110px 90px 90px 100px';
-    document.getElementById(rankingId).innerHTML = `<div class="table-header" style="grid-template-columns:${columns}"><span>Pos</span><span>Piloto</span><span>Corridas</span><span>Vitórias</span><span>Pódios</span><span>Melhor</span></div>` + ranked.map((pilot, index) => `<div class="table-row" style="grid-template-columns:${columns}"><span class="col-pos ${index < 3 ? ['gold','silver','bronze'][index] : ''}">${index + 1}</span><div class="pilot-cell"><div class="avatar" style="background:${['var(--green)','var(--yellow)','#6BA3FF','#CD7F32'][index % 4]}">${escapeHtml(initials(pilot.name))}</div><div><div class="pilot-name">${escapeHtml(pilot.name)}</div><div class="pilot-sub">${escapeHtml(pilot.team)} · ${pilot.qualys} qualy</div></div></div><span>${pilot.starts}</span><span style="color:var(--yellow);font-weight:700">${pilot.wins}</span><span>${pilot.podiums}</span><span>${pilot.best === Infinity ? '-' : `${pilot.best}º`}</span></div>`).join('');
+    document.getElementById(rankingId).innerHTML = `<div class="table-header" style="grid-template-columns:${columns}"><span>Pos</span><span>Piloto</span><span>Corridas</span><span>Vitórias</span><span>Pódios</span><span>Melhor</span></div>` + ranked.map((pilot, index) => { const name = displayPilotName(pilot); return `<div class="table-row" style="grid-template-columns:${columns}"><span class="col-pos ${index < 3 ? ['gold','silver','bronze'][index] : ''}">${index + 1}</span><div class="pilot-cell"><div class="avatar" style="background:${['var(--green)','var(--yellow)','#6BA3FF','#CD7F32'][index % 4]}">${escapeHtml(initials(name))}</div><div><div class="pilot-name">${escapeHtml(name)}</div><div class="pilot-sub">${escapeHtml(pilot.team)} · ${pilot.qualys} qualy</div></div></div><span>${pilot.starts}</span><span style="color:var(--yellow);font-weight:700">${pilot.wins}</span><span>${pilot.podiums}</span><span>${pilot.best === Infinity ? '-' : `${pilot.best}º`}</span></div>`; }).join('');
     const mostPresent = [...ranked].sort((a, b) => b.starts - a.starts || b.podiums - a.podiums || b.wins - a.wins || a.name.localeCompare(b.name));
-    document.getElementById(profilesId).innerHTML = mostPresent.slice(0, 8).map(pilot => `<div class="pilot-card fade-up"><div class="pilot-avatar-lg" style="background:var(--green)">${escapeHtml(initials(pilot.name))}</div><div class="pilot-nm">${escapeHtml(pilot.name)}</div><div class="pilot-tm">${escapeHtml(pilot.team)}</div><div class="pilot-stats"><div><div class="pilot-stat-val">${pilot.starts}</div><div class="pilot-stat-lbl">Corridas</div></div><div><div class="pilot-stat-val">${pilot.podiums}</div><div class="pilot-stat-lbl">Pódios</div></div></div></div>`).join('');
+    document.getElementById(profilesId).innerHTML = mostPresent.slice(0, 8).map(pilot => { const name = displayPilotName(pilot); return `<div class="pilot-card fade-up"><div class="pilot-avatar-lg" style="background:var(--green)">${escapeHtml(initials(name))}</div><div class="pilot-nm">${escapeHtml(name)}</div><div class="pilot-tm">${escapeHtml(pilot.team)}</div><div class="pilot-stats"><div><div class="pilot-stat-val">${pilot.starts}</div><div class="pilot-stat-lbl">Corridas</div></div><div><div class="pilot-stat-val">${pilot.podiums}</div><div class="pilot-stat-lbl">Pódios</div></div></div></div>`; }).join('');
   }
 
   function renderLatestRace(races) {
