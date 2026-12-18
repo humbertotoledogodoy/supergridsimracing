@@ -27,6 +27,121 @@
             margin-top: 64px; /* altura da navbar */
         }
 
+        .regulation-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #050709 0%, #071321 48%, #0a1517 100%);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .regulation-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 55% 75% at 8% 18%, rgba(0, 174, 255, .12) 0%, transparent 68%),
+                radial-gradient(ellipse 48% 65% at 92% 82%, rgba(77, 196, 35, .09) 0%, transparent 70%),
+                linear-gradient(120deg, transparent 0 48%, rgba(0, 174, 255, .035) 48.1%, transparent 48.3%),
+                linear-gradient(rgba(0, 145, 255, .025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 145, 255, .025) 1px, transparent 1px);
+            background-size: auto, auto, auto, 72px 72px, 72px 72px;
+            pointer-events: none;
+        }
+
+        .regulation-section::after {
+            content: '';
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            right: -180px;
+            top: 50%;
+            border: 1px solid rgba(0, 174, 255, .10);
+            border-radius: 50%;
+            box-shadow: 0 0 0 32px rgba(77, 196, 35, .025), 0 0 0 64px rgba(0, 174, 255, .018);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .regulation-inner {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .regulation-heading {
+            max-width: 760px;
+            margin-bottom: 2.5rem;
+        }
+
+        .regulation-heading h2 {
+            margin: 0 0 1rem;
+            color: #fff;
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+        }
+
+        .regulation-heading p,
+        .regulation-card p,
+        .regulation-card li {
+            color: rgba(255,255,255,.62);
+            line-height: 1.7;
+        }
+
+        .regulation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .regulation-card {
+            padding: 1.5rem;
+            background: #111417;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px;
+            min-width: 0;
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+        }
+
+        .regulation-card h3 {
+            margin: 0 0 .9rem;
+            color: var(--green);
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+        }
+
+        .regulation-card p { margin: 0 0 1rem; font-size: .9rem; }
+        .regulation-card ul { margin: 0; padding-left: 1.1rem; }
+        .regulation-card li { margin: .45rem 0; font-size: .86rem; }
+
+        .penalty-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .82rem;
+            table-layout: fixed;
+        }
+
+        .penalty-table th,
+        .penalty-table td {
+            padding: .65rem .4rem;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            color: rgba(255,255,255,.72);
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        .penalty-table th { color: #fff; font-weight: 700; }
+        .penalty-table td:first-child { color: var(--green); font-weight: 700; white-space: nowrap; }
+
+        @media (max-width: 900px) {
+            .regulation-grid { grid-template-columns: 1fr; }
+        }
+
         .event-banner-wrapper {
             max-width: 1400px;
             margin: 0 auto;
@@ -615,6 +730,59 @@
 
 
 
+
+<!-- ===================== REGULAMENTO ===================== -->
+<section class="regulation-section" aria-labelledby="regulamento-title">
+  <div class="regulation-inner">
+    <div class="regulation-heading">
+      <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div><span class="hero-eyebrow-text">Regulamento esportivo</span></div>
+      <h2 id="regulamento-title">Punições claras para uma disputa justa</h2>
+      <p>Nosso novo sistema de controle de corrida automático, acompanha incidentes, voltas inválidas e bandeiras azuis durante as sessões. Confira como cada ocorrência é detectada e qual é a penalidade aplicada.</p>
+    </div>
+    <div class="regulation-grid">
+      <article class="regulation-card">
+        <h3>1. Batidas — punição progressiva</h3>
+        <p>O servidor avisa o acidente cerca de 5 s depois do toque. O sistema analisa os 2 a 7 s anteriores e só contabiliza o contato quando havia outro carro a menos de 0,3% da pista, cerca de 15 m em uma pista de 5 km. Batidas no muro são ignoradas, mas registradas no CSV como “ignorada”.</p>
+        <ul>
+          <li>Duas batidas do mesmo carro em menos de 4 s contam como uma.</li>
+          <li>A contagem é feita pelo número do carro e zera somente quando a sessão muda.</li>
+          <li>Vale para treino, classificação e corrida.</li>
+        </ul>
+        <table class="penalty-table">
+          <thead><tr><th>Batida</th><th>Ação</th><th>Efeito</th></tr></thead>
+          <tbody>
+            <tr><td>1ª</td><td>Aviso no chat</td><td>Nenhuma punição</td></tr>
+            <tr><td>2ª</td><td>Aviso no chat</td><td>Próxima batida vale +5 s</td></tr>
+            <tr><td>3ª</td><td>/tp5c</td><td>+5 s no tempo</td></tr>
+            <tr><td>4ª</td><td>/dtc</td><td>Drive-through</td></tr>
+            <tr><td>5ª</td><td>/sg30</td><td>Stop &amp; go de 30 s</td></tr>
+            <tr><td>6ª em diante</td><td>/dq</td><td>Desqualificação imediata a cada nova batida</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="regulation-card">
+        <h3>2. Voltas inválidas</h3>
+        <p>Uma volta é contabilizada quando o carro cruza a linha de chegada e a telemetria a marca como inválida.</p>
+        <ul>
+          <li>Voltas de saída e de entrada dos boxes não contam.</li>
+          <li>Da 1ª à 4ª: aviso no chat informando quantas faltam.</li>
+          <li>Na 5ª: <strong>/tp5</strong>, +5 s, e a contagem volta a zero.</li>
+          <li>Aplica-se somente durante a corrida.</li>
+        </ul>
+      </article>
+      <article class="regulation-card">
+        <h3>3. Bandeira azul</h3>
+        <p>Aplica-se somente durante a corrida. O carro lento precisa estar na pista a 40 km/h ou mais, com um carro mais rápido logo atrás, pelo menos uma volta atrás e a menos de 2% da extensão da pista.</p>
+        <ul>
+          <li>O sistema conta os segundos em que o carro lento segura o mais rápido.</li>
+          <li>Quando deixa o carro passar, o tempo cai pelo dobro da velocidade.</li>
+          <li>Com 5 s: aviso no chat com os segundos restantes.</li>
+          <li>Com 30 s: <strong>/dt</strong>, drive-through, e a contagem volta a zero.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== HERO ===================== -->
 <section class="home-hero">
