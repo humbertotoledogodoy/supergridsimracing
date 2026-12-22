@@ -215,7 +215,13 @@
 
         .layout {
             display: grid;
-            grid-template-columns: minmax(0,1.35fr) minmax(300px,.65fr);
+            grid-template-columns: minmax(0,1fr);
+            gap: 0
+        }
+
+        .layout aside {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
             gap: 16px
         }
 
@@ -257,6 +263,25 @@
 
         .table {
             min-width: 920px
+        }
+
+        .pen {
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .pen b {
+            display: inline-block;
+            min-width: 26px;
+            padding: 2px 7px;
+            border: 1px solid currentColor;
+            border-radius: 6px;
+            font-size: .75rem;
+            white-space: nowrap
+        }
+
+        .pen .other {
+            margin: 1px 0
         }
 
         .row, .head {
@@ -478,7 +503,7 @@
             }
 
         @media(max-width:1000px) {
-            .hero, .layout {
+            .hero, .layout aside {
                 grid-template-columns: 1fr
             }
 
@@ -524,7 +549,10 @@
         }
     </style>
 
-
+  <style>
+    :root{--bg:#0a0d10;--panel:#11161b;--panel2:#151c22;--line:rgba(255,255,255,.1);--text:#edf2f5;--muted:#84909d;--green:#00d47a;--yellow:#f4c542;--red:#ff6474;--blue:#6da8ff;--cyan:#45d7df;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#123026 0,transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{width:min(1440px,92%);margin:auto;padding:28px 0 70px}.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.brand h1{font:800 clamp(1.8rem,4vw,3.5rem)/1.05 Sora;margin:.5rem 0}.brand h1 span{color:var(--green)}.brand p{color:var(--muted);margin:0;max-width:650px}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:9px;font-weight:700}.button:hover,.button.active{border-color:var(--green);color:var(--green)}.upload{display:none}.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-bottom:16px}.hero-panel,.panel{background:linear-gradient(145deg,rgba(21,28,34,.96),rgba(13,18,22,.96));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.hero-panel{padding:26px}.hero-title{font:700 1.25rem Sora;margin:0 0 8px}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.pill{border:1px solid var(--line);padding:5px 9px;border-radius:999px}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:center}.hero-side small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.hero-side strong{font:800 2rem Sora;color:var(--green);margin-top:6px}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}.stat{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.stat strong{display:block;font:700 1.45rem Sora;margin-top:8px}.stat strong.green{color:var(--green)}.stat strong.yellow{color:var(--yellow)}.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.layout aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{padding:20px;margin-bottom:16px}.panel h2{font:700 1rem Sora;margin:0 0 16px}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.search{width:min(330px,100%);background:#0b1014;color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:8px;outline:none}.search:focus{border-color:var(--green)}.table-wrap{overflow:auto}.table{min-width:920px}.pen{text-align:center;color:var(--muted)}.pen b{display:inline-block;min-width:26px;padding:2px 7px;border:1px solid currentColor;border-radius:6px;font-size:.75rem;white-space:nowrap}.pen .other{margin:1px 0}.row,.head{display:grid;grid-template-columns:40px minmax(170px,1.8fr) 50px 85px 85px 95px 40px 45px 65px minmax(90px,1fr);gap:8px;align-items:center;padding:12px 10px}.head{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--line)}.row{border-bottom:1px solid rgba(255,255,255,.055);font-size:.88rem}.row:hover{background:rgba(0,212,122,.05)}.row.clickable{cursor:pointer}.name{font-weight:700}.sub{color:var(--muted);font-size:.74rem;margin-top:3px}.pos{font:700 .95rem Sora;color:var(--muted)}.pos.p1{color:var(--yellow)}.pos.p2{color:#c5ccd2}.pos.p3{color:#d68a55}.good{color:var(--green)}.warn{color:var(--yellow)}.bad{color:var(--red)}.bar{height:6px;background:#202a31;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:inherit}.detail{display:none;padding:14px 12px 18px;background:#0d1318;border-bottom:1px solid var(--line)}.detail.open{display:block}.detail-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}.mini{padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}.mini small{color:var(--muted);display:block;font-size:.68rem;text-transform:uppercase}.mini b{display:block;margin-top:5px}.lap-table{width:100%;border-collapse:collapse;font-size:.78rem}.lap-table th,.lap-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.lap-table th{color:var(--muted);font-size:.66rem;text-transform:uppercase}.chart{height:210px;width:100%;display:block;background:linear-gradient(180deg,rgba(69,215,223,.04),transparent);border-radius:9px}.legend{display:flex;gap:14px;color:var(--muted);font-size:.76rem;margin-top:8px}.legend span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px}.legend .blue:before{background:var(--blue)}.bars{display:flex;flex-direction:column;gap:11px}.barline{display:grid;grid-template-columns:minmax(90px,1fr) 1.5fr 55px;gap:8px;align-items:center;font-size:.78rem}.barline .value{text-align:right;color:var(--muted)}.empty{padding:35px;text-align:center;color:var(--muted)}.note{font-size:.78rem;color:var(--muted);line-height:1.6}.drop{border:1px dashed rgba(0,212,122,.45);padding:25px;text-align:center;border-radius:12px;color:var(--muted);margin-bottom:16px}.drop strong{display:block;color:var(--text);margin-bottom:5px}.drop.drag{background:rgba(0,212,122,.08);border-color:var(--green)}@media(max-width:1000px){.hero,.layout aside{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.shell{width:94%;padding-top:18px}.topbar{display:block}.actions{justify-content:flex-start;margin-top:18px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:14px}.stat strong{font-size:1.1rem}.detail-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}}
+  </style>
     <meta name="robots" content="index, follow">
     <meta name="description" content="sim racing, simracing, simracing brasil, super grid, supergrid, supergridbrasil, simulação virtual, assetto corsa competizione, Campeonatos, 4Fun, DirectDrive.">
 </head>
@@ -664,8 +692,8 @@
     <main class="shell">
         <br /><br /><br /> <section class="hero"><div class="hero-panel"><div class="eyebrow" id="sessionType">CORRIDA</div><h2 class="hero-title" id="trackName">valencia</h2><div class="hero-meta"><span class="pill" id="serverName">HTTPS://SUPERGRIDBRASIL.COM.BR - CONTROLE DE CORRIDA - BOP - 4FUN 21/12</span><span class="pill" id="weatherPill" style="color: var(--yellow); border-color: var(--line);">☀ Sessão seca</span></div></div><div class="hero-side"><small>Volta mais rápida</small><strong id="fastest">1:31.112</strong><span id="fastestDriver" class="sub">RODRIGO LOPES | OLD</span></div></section>
         <section class="stats"><div class="stat"><small>Pilotos</small><strong id="statDrivers">21</strong></div><div class="stat"><small>Voltas registradas</small><strong id="statLaps">652</strong></div><div class="stat"><small>Voltas válidas</small><strong id="statValid" class="green">480</strong></div><div class="stat"><small>Voltas inválidas</small><strong id="statInvalid" class="bad">172</strong></div><div class="stat"><small>Consistência média</small><strong id="statConsistency" class="yellow">89.3%</strong></div><div class="stat"><small>Finalização</small><strong id="statFinish" class="green">90%</strong></div></section>
-        <div class="layout">
-            <div>
+        <div class="layout" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important">
+            <div style="min-width:0;width:100%">
                 <section class="panel">
                     <div class="panel-head"><h2>Classificação e ritmo</h2><input id="search" class="search" type="search" placeholder="Buscar por piloto ou equipe"></div><div class="table-wrap">
                         <div id="leaderboard" class="table">
@@ -696,9 +724,37 @@ DriveThrough · Trolling · infração na V30 · cumprida na V31">4</b>
                         </div>
                     </div>
                 </section><section class="panel"><h2>Voltas por piloto</h2><div id="pilotBars" class="bars"><div class="barline"><span>RODRIGO LOPES | OLD</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Matheus Prado</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Elvino Londero | OLD</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Humberto Godoy | SUPERGRID</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>vivaldo vilela | SUPERGRID</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Ismael Messias | OLD</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>L H | VUL</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Fabiano Santana</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Braully Andrade</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Felipe Nicolau</span><div class="bar"><i style="width:100%"></i></div><span class="value">39</span></div><div class="barline"><span>Tavinho de Freitas | PPF</span><div class="bar"><i style="width:97.43589743589743%"></i></div><span class="value">38</span></div><div class="barline"><span>Edu Silva | ES-D</span><div class="bar"><i style="width:97.43589743589743%"></i></div><span class="value">38</span></div><div class="barline"><span>Lucas Magro | SUPERGRID</span><div class="bar"><i style="width:94.87179487179486%"></i></div><span class="value">37</span></div><div class="barline"><span>TONY ELIDIO |VKM</span><div class="bar"><i style="width:94.87179487179486%"></i></div><span class="value">37</span></div><div class="barline"><span>Wendell Marinho|E.C.H.O</span><div class="bar"><i style="width:92.3076923076923%"></i></div><span class="value">36</span></div><div class="barline"><span>Janes Junior | OLD</span><div class="bar"><i style="width:84.61538461538461%"></i></div><span class="value">33</span></div><div class="barline"><span>Guga Matos</span><div class="bar"><i style="width:48.717948717948715%"></i></div><span class="value">19</span></div><div class="barline"><span>Luciano Malagola [MAV]</span><div class="bar"><i style="width:48.717948717948715%"></i></div><span class="value">19</span></div><div class="barline"><span>Italo Ribeiro</span><div class="bar"><i style="width:12.82051282051282%"></i></div><span class="value">5</span></div><div class="barline"><span>Edilson Medeiros</span><div class="bar"><i style="width:0%"></i></div><span class="value">0</span></div><div class="barline"><span>Wendell Marinho|E.C.H.O</span><div class="bar"><i style="width:0%"></i></div><span class="value">0</span></div></div></section>
-            </div><aside><section class="panel"><h2>Ranking de setores</h2><div id="sectorRanking" class="bars"><div class="barline"><span>Setor 1<br><b>RODRIGO LOPES | OLD</b></span><div class="bar"><i style="width:100%"></i></div><span class="value">33.162</span></div><div class="barline"><span>Setor 2<br><b>RODRIGO LOPES | OLD</b></span><div class="bar"><i style="width:100%"></i></div><span class="value">34.335</span></div><div class="barline"><span>Setor 3<br><b>Fabiano Santana</b></span><div class="bar"><i style="width:100%"></i></div><span class="value">23.320</span></div></div></section><section class="panel"><h2>Como ler os dados</h2><p class="note">A posição final usa a ordem oficial de resultado do server (essa é sempre exata, inclusive para quem foi cortado pelo tempo). A posição por volta usa a posição registrada no resultado do server quando disponível; caso contrário, é calculada comparando todos os pilotos no mesmo instante de tempo de sessão (tempo acumulado desde a largada), e não pelo total final de voltas de cada um. Essa estimativa é precisa para quem completou a distância total da corrida. Para pilotos cortados pelo tempo (menos voltas que o líder), a ordem entre eles pode ficar imprecisa perto do fim da corrida, pois o server não registra o avanço parcial na volta incompleta em que a corrida terminou para esses pilotos.</p></section></aside>
+            </div><aside style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important"><section class="panel"><h2>Ranking de setores</h2><div id="sectorRanking" class="bars"><div class="barline"><span>Setor 1<br><b>RODRIGO LOPES | OLD</b></span><div class="bar"><i style="width:100%"></i></div><span class="value">33.162</span></div><div class="barline"><span>Setor 2<br><b>RODRIGO LOPES | OLD</b></span><div class="bar"><i style="width:100%"></i></div><span class="value">34.335</span></div><div class="barline"><span>Setor 3<br><b>Fabiano Santana</b></span><div class="bar"><i style="width:100%"></i></div><span class="value">23.320</span></div></div></section><section class="panel"><h2>Como ler os dados</h2><p class="note">A posição final usa a ordem oficial de resultado do server (essa é sempre exata, inclusive para quem foi cortado pelo tempo). A posição por volta usa a posição registrada no resultado do server quando disponível; caso contrário, é calculada comparando todos os pilotos no mesmo instante de tempo de sessão (tempo acumulado desde a largada), e não pelo total final de voltas de cada um. Essa estimativa é precisa para quem completou a distância total da corrida. Para pilotos cortados pelo tempo (menos voltas que o líder), a ordem entre eles pode ficar imprecisa perto do fim da corrida, pois o server não registra o avanço parcial na volta incompleta em que a corrida terminou para esses pilotos.</p></section></aside>
         </div>
     </main>
+
+    <script>
+        (function applyReferenceLayout() {
+            const layout = document.querySelector('.layout');
+            if (layout) {
+                layout.style.setProperty('display', 'grid', 'important');
+                layout.style.setProperty('grid-template-columns', 'minmax(0,1fr)', 'important');
+                layout.style.setProperty('gap', '0', 'important');
+            }
+
+            const aside = document.querySelector('.layout > aside');
+            if (aside) {
+                aside.style.setProperty('display', 'grid', 'important');
+                aside.style.setProperty('grid-template-columns', 'repeat(2,minmax(0,1fr))', 'important');
+                aside.style.setProperty('gap', '16px', 'important');
+            }
+
+            document.querySelectorAll('.pen b').forEach(function (badge) {
+                badge.style.setProperty('display', 'inline-block', 'important');
+                badge.style.setProperty('min-width', '26px', 'important');
+                badge.style.setProperty('padding', '2px 7px', 'important');
+                badge.style.setProperty('border', '1px solid currentColor', 'important');
+                badge.style.setProperty('border-radius', '6px', 'important');
+                badge.style.setProperty('font-size', '.75rem', 'important');
+                badge.style.setProperty('white-space', 'nowrap', 'important');
+            });
+        })();
+    </script>
 
     <!-- ===================== FOOTER ===================== -->
     <!-- Componente: footer.html -->
