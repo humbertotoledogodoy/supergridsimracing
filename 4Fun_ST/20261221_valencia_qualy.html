@@ -317,6 +317,12 @@
             font-weight: 700
         }
 
+        .race-number {
+            color: var(--muted);
+            font: 700 .78rem Sora;
+            margin-right: 4px
+        }
+
         .sub {
             color: var(--muted);
             font-size: .74rem;
@@ -699,6 +705,24 @@
 
     <script>
         (function applyReferenceLayout() {
+            const raceNumbers = {
+                '1019':'169','1009':'652','1005':'65','1006':'88','1020':'778',
+                '1001':'93','1003':'777','1011':'16','1010':'220','1016':'172',
+                '1017':'998','1014':'75','1021':'23','1008':'7','1007':'28',
+                '1004':'12','1015':'67','1018':'70','1002':'64','1012':'306','1013':'307'
+            };
+
+            document.querySelectorAll('.row.clickable[data-id]').forEach(function (row) {
+                const number = raceNumbers[row.dataset.id];
+                const nameElement = row.querySelector('.name');
+                if (number && nameElement && !nameElement.querySelector('.race-number')) {
+                    const badge = document.createElement('b');
+                    badge.className = 'race-number';
+                    badge.textContent = '#' + number;
+                    nameElement.insertBefore(badge, nameElement.firstChild);
+                }
+            });
+
             const layout = document.querySelector('.layout');
             if (layout) {
                 layout.style.setProperty('display', 'grid', 'important');
